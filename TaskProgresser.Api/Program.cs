@@ -109,8 +109,8 @@ app.MapControllers();
 
 //* End points for backend trigging *\\
 
-app.MapGet("/health", () => Results.Ok(new { status = "ok" })).AllowAnonymous();
-app.MapGet("/health/db", async (AppDbContext db) =>
+app.MapMethods("/health", new[] { "GET", "HEAD" }, () => Results.Ok(new { status = "ok" })).AllowAnonymous();
+app.MapMethods("/health/db", new[] { "GET", "HEAD" }, async (AppDbContext db) =>
 {
     try
     {
