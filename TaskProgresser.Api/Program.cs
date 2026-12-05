@@ -19,12 +19,11 @@ builder.WebHost.UseUrls($"http://*:{port}");
 
 // Add DataBase Context
 
-var connectionString = builder.Configuration.GetConnectionString("AivenConnection");
-var serverVersion = new MySqlServerVersion(new Version(8, 4, 8));
-
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseMySql(connectionString, serverVersion, mySqlOptions => mySqlOptions.EnableRetryOnFailure())
-           .LogTo(Console.WriteLine, LogLevel.Information)
+    options.UseMySql(
+        builder.Configuration.GetConnectionString("AivenConnection"),
+        new MySqlServerVersion(new Version(8, 4, 8)),
+        mySqlOptions => mySqlOptions.EnableRetryOnFailure()).LogTo(Console.WriteLine, LogLevel.Information)
 );
 
 // JWT Authentication setup
@@ -107,5 +106,20 @@ app.UseAuthentication(); // для защищенных эндпоинтов, ч
 app.UseAuthorization();
 
 app.MapControllers();
+
+//* End points for backend trigging *\\
+
+app.MapGet("/health", () => Results.Ok(new { status = "ok" })).AllowAnonymous();
+app.MapGet("/health/db", async (AppDbContext db) =>
+{
+    try
+    {
+        await db.Database.ExecuteSqlRawAsync("SELECT 1");
+        return Results.Ok(new { status = "ok" });
+    }
+    catch { return Results.StatusCode(503); }
+});
+
+//\\ ---------------------------------- //\\
 
 app.Run();
