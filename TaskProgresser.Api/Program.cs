@@ -118,7 +118,7 @@ app.MapGet("/health/db", async (AppDbContext db) =>
         return Results.Ok(new { status = "ok" });
     }
     catch { return Results.StatusCode(503); }
-});
+}).AllowAnonymous();
 
 //\\ ---------------------------------- //\\
 
