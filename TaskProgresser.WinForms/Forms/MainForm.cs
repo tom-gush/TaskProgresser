@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows.Documents;
 using System.Windows.Forms;
 using TaskProgresser.Core.Models;
 using TaskProgresser.Core.Services;
@@ -280,74 +281,62 @@ namespace TaskProgresser.WinForms.Forms
 
         #region --- Visual ---
 
-        private void UpdateWidthForTaskControls()
-        {
-            FlowPanel_Active.SuspendLayout();
-            FlowPanel_Completed.SuspendLayout();
-
-            int active_margin = 12;
-            int completed_margin = 12;
-
-            // FIX - если больше двух задач, отступ меняется (костыль, надо переделать)
-            if (FlowPanel_Active.Controls.Count > 2) active_margin = 30;
-            if (FlowPanel_Completed.Controls.Count > 2) completed_margin = 30;
-
-            foreach (Control control in FlowPanel_Active.Controls)
-                control.Width = FlowPanel_Active.ClientSize.Width - active_margin;
-
-            foreach (Control control in FlowPanel_Completed.Controls)
-                control.Width = FlowPanel_Completed.ClientSize.Width - completed_margin;
-
-            FlowPanel_Active.ResumeLayout();
-            FlowPanel_Completed.ResumeLayout();
-        }
-
         private void RenderTasks()
         {
             this.Invoke(new Action(() =>
             {
-
                 ClearTasks();
 
-                FlowPanel_Active.SuspendLayout();
-                FlowPanel_Completed.SuspendLayout();
+                TBL_ActiveTasks.SuspendLayout();
+                TBL_CompletedTasks.SuspendLayout();
 
                 foreach (var taskModel in _allTasks)
                 {
+
                     TaskControl taskControl = new TaskControl(taskModel);
                     taskControl.TaskEdited += UpdateTask;
                     taskControl.TaskDeleted += DeleteTask;
                     taskControl.TaskCompleted += CompleteTask;
 
-                    if (taskModel.IsCompleted)
-                        FlowPanel_Completed.Controls.Add(taskControl);
-                    else
-                        FlowPanel_Active.Controls.Add(taskControl);
+                    taskControl.AutoSize = true;
+                    taskControl.Margin = new Padding(3);
+                    taskControl.Dock = DockStyle.Fill;
+
+                    if (taskModel.IsCompleted) TBL_CompletedTasks.Controls.Add(taskControl);
+                    else TBL_ActiveTasks.Controls.Add(taskControl);
                 }
 
-                UpdateWidthForTaskControls();
-
-                FlowPanel_Active.ResumeLayout();
-                FlowPanel_Completed.ResumeLayout();
+                TBL_ActiveTasks.ResumeLayout();
+                TBL_CompletedTasks.ResumeLayout();
             }));
         }
 
         private void ClearTasks()
         {
-            FlowPanel_Active.SuspendLayout();
-            FlowPanel_Completed.SuspendLayout();
+            TBL_ActiveTasks.SuspendLayout();
+            TBL_CompletedTasks.SuspendLayout();
 
-            while (FlowPanel_Active.Controls.Count > 0)
-                FlowPanel_Active.Controls[0]?.Dispose();
+            while (TBL_ActiveTasks.Controls.Count > 0)
+                TBL_ActiveTasks.Controls[0]?.Dispose();
 
-            while (FlowPanel_Completed.Controls.Count > 0)
-                FlowPanel_Completed.Controls[0]?.Dispose();
+            while (TBL_CompletedTasks.Controls.Count > 0)
+                TBL_CompletedTasks.Controls[0]?.Dispose();
 
-            FlowPanel_Active.Controls.Clear();
-            FlowPanel_Completed.Controls.Clear();
+            TBL_ActiveTasks.Controls.Clear();
+            TBL_CompletedTasks.Controls.Clear();
 
-            FlowPanel_Active.ResumeLayout();
-            FlowPanel_Completed.ResumeLayout();
+            TBL_ActiveTasks.RowCount = 0;
+            TBL_ActiveTasks.ColumnCount = 1;
+            TBL_ActiveTasks.RowStyles.Clear();
+            TBL_ActiveTasks.ColumnStyles.Clear();
+
+            TBL_CompletedTasks.RowCount = 0;
+            TBL_CompletedTasks.ColumnCount = 1;
+            TBL_CompletedTasks.RowStyles.Clear();
+            TBL_CompletedTasks.ColumnStyles.Clear();
+
+            TBL_ActiveTasks.ResumeLayout();
+            TBL_CompletedTasks.ResumeLayout();
         }
 
         private void RestoreWindow()
@@ -375,6 +364,5 @@ namespace TaskProgresser.WinForms.Forms
 
 
         #endregion --- Visual ---
-
     }
 }
