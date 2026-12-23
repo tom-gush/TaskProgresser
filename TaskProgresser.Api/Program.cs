@@ -21,8 +21,8 @@ builder.WebHost.UseUrls($"http://*:{port}");
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseMySql(
-        builder.Configuration.GetConnectionString("AivenConnection"),
-        new MySqlServerVersion(new Version(8, 4, 8)),
+        builder.Configuration.GetConnectionString("TiDbConnection"),
+        new MySqlServerVersion(new Version(8, 5, 3)),
         mySqlOptions => mySqlOptions.EnableRetryOnFailure()).LogTo(Console.WriteLine, LogLevel.Information)
 );
 

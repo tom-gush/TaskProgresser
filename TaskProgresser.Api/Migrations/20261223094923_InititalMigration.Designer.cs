@@ -12,8 +12,8 @@ using TaskProgresser.Api.Data;
 namespace TaskProgresser.Api.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260925124317_Create EventItems Table")]
-    partial class CreateEventItemsTable
+    [Migration("20261223094923_InititalMigration")]
+    partial class InititalMigration
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -25,46 +25,12 @@ namespace TaskProgresser.Api.Migrations
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
-            modelBuilder.Entity("TaskProgresser.Core.Models.EventItem", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("char(36)");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("longtext");
-
-                    b.Property<DateTime>("EndDate")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<int>("Precision")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Repeat")
-                        .HasColumnType("int");
-
-                    b.Property<bool>("ShowInTray")
-                        .HasColumnType("tinyint(1)");
-
-                    b.Property<DateTime>("StartDate")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<string>("Title")
-                        .HasColumnType("longtext");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("char(36)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Events");
-                });
-
             modelBuilder.Entity("TaskProgresser.Core.Models.TaskItem", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .UseCollation("utf8mb4_bin");
 
                     b.Property<DateTime?>("CompletedAt")
                         .HasColumnType("datetime(6)");
@@ -90,7 +56,8 @@ namespace TaskProgresser.Api.Migrations
                         .HasColumnType("varchar(100)");
 
                     b.Property<Guid>("UserId")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .UseCollation("utf8mb4_bin");
 
                     b.HasKey("Id");
 
@@ -103,7 +70,8 @@ namespace TaskProgresser.Api.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .UseCollation("utf8mb4_bin");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime(6)");
