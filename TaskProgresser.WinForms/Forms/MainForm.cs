@@ -282,7 +282,7 @@ namespace TaskProgresser.WinForms.Forms
 
         private void UpdateWidthForTaskControls()
         {
-            FlowPanel_Active.SuspendLayout();
+       /*     FlowPanel_Active.SuspendLayout();
             FlowPanel_Completed.SuspendLayout();
 
             int active_margin = 12;
@@ -299,7 +299,7 @@ namespace TaskProgresser.WinForms.Forms
                 control.Width = FlowPanel_Completed.ClientSize.Width - completed_margin;
 
             FlowPanel_Active.ResumeLayout();
-            FlowPanel_Completed.ResumeLayout();
+            FlowPanel_Completed.ResumeLayout();*/
         }
 
         private void RenderTasks()
@@ -309,7 +309,7 @@ namespace TaskProgresser.WinForms.Forms
 
                 ClearTasks();
 
-                FlowPanel_Active.SuspendLayout();
+               /* FlowPanel_Active.SuspendLayout();
                 FlowPanel_Completed.SuspendLayout();
 
                 foreach (var taskModel in _allTasks)
@@ -328,13 +328,13 @@ namespace TaskProgresser.WinForms.Forms
                 UpdateWidthForTaskControls();
 
                 FlowPanel_Active.ResumeLayout();
-                FlowPanel_Completed.ResumeLayout();
+                FlowPanel_Completed.ResumeLayout();*/
             }));
         }
 
         private void ClearTasks()
         {
-            FlowPanel_Active.SuspendLayout();
+            /*FlowPanel_Active.SuspendLayout();
             FlowPanel_Completed.SuspendLayout();
 
             while (FlowPanel_Active.Controls.Count > 0)
@@ -347,7 +347,7 @@ namespace TaskProgresser.WinForms.Forms
             FlowPanel_Completed.Controls.Clear();
 
             FlowPanel_Active.ResumeLayout();
-            FlowPanel_Completed.ResumeLayout();
+            FlowPanel_Completed.ResumeLayout();*/
         }
 
         private void RestoreWindow()
@@ -375,6 +375,5 @@ namespace TaskProgresser.WinForms.Forms
 
 
         #endregion --- Visual ---
-
     }
 }
