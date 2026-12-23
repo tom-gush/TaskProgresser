@@ -21,7 +21,7 @@ builder.WebHost.UseUrls($"http://*:{port}");
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseMySql(
-        builder.Configuration.GetConnectionString("TiDbConnection"),
+        builder.Configuration.GetConnectionString("DbConnection"),
         new MySqlServerVersion(new Version(8, 5, 3)),
         mySqlOptions => mySqlOptions.EnableRetryOnFailure()).LogTo(Console.WriteLine, LogLevel.Information)
 );
