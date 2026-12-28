@@ -7,7 +7,7 @@ using TaskProgresser.Core.Models;
 
 namespace TaskProgresser.WinForms.Repositories.ApiClients
 {
-    [Authorize] // Захищаємо увесь контролер!
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
     public class TasksController : ControllerBase

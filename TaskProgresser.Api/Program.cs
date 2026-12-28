@@ -28,8 +28,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 // JWT Authentication setup
 
-var secretKey = builder.Configuration["JwtSettings:Secret"];
-var key = Encoding.ASCII.GetBytes(secretKey!);
+var key = Encoding.ASCII.GetBytes(builder.Configuration["JwtSettings:Secret"]!);
 
 builder.Services.AddAuthentication(options =>
 {
@@ -102,24 +101,9 @@ app.UseSwaggerUI();
 
 app.UseHttpsRedirection();
 
-app.UseAuthentication(); // для защищенных эндпоинтов, чтобы ASP.NET знал, что нужно проверять токен
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
-
-//* End points for backend trigging *\\
-
-app.MapMethods("/health", new[] { "GET", "HEAD" }, () => Results.Ok(new { status = "ok" })).AllowAnonymous();
-app.MapMethods("/health/db", new[] { "GET", "HEAD" }, async (AppDbContext db) =>
-{
-    try
-    {
-        await db.Database.ExecuteSqlRawAsync("SELECT 1");
-        return Results.Ok(new { status = "ok" });
-    }
-    catch { return Results.StatusCode(503); }
-}).AllowAnonymous();
-
-//\\ ---------------------------------- //\\
 
 app.Run();

@@ -8,9 +8,9 @@ using TaskProgresser.Core.Services;
 
 namespace TaskProgresser.Api.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize]
     public class StatisticsController : ControllerBase
     {
         private readonly StatisticsService _statisticsService;
