@@ -1,6 +1,5 @@
-name: Release TaskProgresser Client
+name: Release TaskProgresser Windows Client
 
-# Робот просыпается только при отправке тега "v*"
 on:
   push:
     tags:
