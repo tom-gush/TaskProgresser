@@ -54,7 +54,7 @@ namespace TaskProgresser.WinForms
         {
 
             string cacheBuster = DateTime.Now.Ticks.ToString();
-            string updateUrl = $"https://raw.githubusercontent.com/GUSH-GUSH/TaskProgresser/refs/heads/main/update.xml?t={cacheBuster}";
+            string updateUrl = $"https://github.com/tom-gush/TaskProgresser/releases/latest/download/update.xml?t={cacheBuster}";
 
             AutoUpdater.Start(updateUrl);
             return VersionGetter.Version >= newVersion;
