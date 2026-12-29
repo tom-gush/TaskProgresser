@@ -62,7 +62,7 @@ jobs:
       run: |
         $installerName = (Get-ChildItem -Path "Output/*.exe" | Select-Object -First 1).Name
         Add-Content $env:GITHUB_ENV "INSTALLER_NAME=$installerName"
-        Write-Host "Found installer: $($installer.Name)"
+        Write-Host "Found installer: "$installerName"
 
     # Шаг N2: Подтягиваем в релиз файл update.xml, меняя в шаблоне версию и ссылку
     - name: Add update.xml
@@ -73,7 +73,7 @@ jobs:
         $NewVersionExpression = "<version>$env:VERSION</version>"
         
         $UrlExpression = "<url>.*</url>"
-        $NewUrlExpression = "<url>https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/$env:INSTALLER_NAME.exe</url>"
+        $NewUrlExpression = "<url>https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/$env:INSTALLER_NAME</url>"
 
         (Get-Content $File) -replace $VersionExpression, $NewVersionExpression | Set-Content $File
         (Get-Content $File) -replace $UrlExpression, $NewUrlExpression | Set-Content $File
