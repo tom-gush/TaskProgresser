@@ -29,6 +29,18 @@ jobs:
     - name: Restore Packages
       run: nuget restore TaskProgresser.sln
 
+    # Шаг 7: Достаём версию из тега
+    - name: Extract version without 'v'
+      run: Add-Content $env:GITHUB_ENV "VERSION=$($env:GITHUB_REF_NAME -replace '^v', '')"
+    
+    # ШАГ N: Меняем версию в AssemlyInfo на ту, что в теге
+    - name: Packege Version Actualizing
+      run: |
+         $File = ".\TaskProgresser.WinForms\Properties\AssemblyInfo.cs"
+         $RegularExpression = "Version\(.*\)"
+         $NewVersionExpression = "Version(""$env:VERSION"")"
+         (Get-Content $File) -replace $RegularExpression, $NewVersionExpression | Set-Content $File
+
     # ШАГ 5: Сборка WinForms & Core
     - name: Build WinForms & Core
       run: msbuild TaskProgresser.WinForms\TaskProgresser.WinForms.csproj /p:Configuration=Release /p:Platform="AnyCPU"
@@ -37,10 +49,6 @@ jobs:
     - name: Zip the Build
       run: Compress-Archive -Path "TaskProgresser.WinForms\bin\Release\*" -DestinationPath "update.zip"
 
-    # Шаг 7: Достаём версию из тега
-    - name: Extract version without 'v'
-      run: Add-Content $env:GITHUB_ENV "VERSION=$($env:GITHUB_REF_NAME -replace '^v', '')"
-    
       # Шаг 8: Создаём exe установщик
     - name: Create installation exe
       run: |
