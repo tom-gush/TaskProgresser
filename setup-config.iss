@@ -2,6 +2,7 @@
 #define MyAppPublisher "GUSH PRODUCTION"
 #define MyAppExeName "Task Progresser.exe"
 #define MyIconName "TaskProgresser.ico"
+#define MyInstallerAppName "Task.Progresser"
 
 #ifndef MyOutputDir
  #define MyOutputDir "Output"
@@ -46,7 +47,7 @@ PrivilegesRequiredOverridesAllowed=dialog
 WizardStyle=modern dynamic windows11
 SetupIconFile={#SourceDir}\Resources\{#MyIconName}
 OutputDir={#MyOutputDir}
-OutputBaseFilename={#MyAppName}-{#MyAppVersion}-setup
+OutputBaseFilename={#MyInstallerAppName}-{#MyAppVersion}-setup
 
 [Languages]
 Name: "ukrainian"; MessagesFile: "compiler:Languages\Ukrainian.isl"
