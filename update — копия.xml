@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<item>
+	<version>2.5.0.0</version>
+
+	<url>https://github.com/tom-gush/TaskProgresser/releases/download/v2.5.0/Task.Progresser-2.5.0-setup.exe</url>
+
+	<args>/SILENT /SUPPRESSMSGBOXES</args>
+
+	<mandatory>true</mandatory>
+</item>
+
+
+
+
+
