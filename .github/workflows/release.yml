@@ -58,6 +58,30 @@ jobs:
         /DMyOutputDir="Output" `
         "setup-config.iss"
 
+    - name: Get installer filename
+      run: |
+        $installer = Get-ChildItem -Path "Output/*.exe" | Select-Object -First 1
+        if (-not $installer) {
+          Write-Error "Installer .exe not found in Output directory!"
+          exit 1
+        }
+        "INSTALLER_NAME=$($installer.Name)" >> $env:GITHUB_ENV
+        Write-Host "Found installer: $($installer.Name)"
+
+    # Шаг N2: Подтягиваем в релиз файл update.xml, меняя в шаблоне версию и ссылку
+    - name: Add update.xml
+      run: |
+        $File = ".\update.xml"
+        
+        $VersionExpression = "<version>.*</version>"
+        $NewVersionExpression = "<version>$env:VERSION</version>"
+        
+        $UrlExpression = "<url>.*</url>"
+        $NewUrlExpression = "<url>https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/$env:INSTALLER_NAME.exe</url>
+
+        (Get-Content $File) -replace $VersionExpression, $NewVersionExpression | Set-Content $File
+        (Get-Content $File) -replace $UrlExpression, $NewUrlExpression | Set-Content $File
+
     # ШАГ 9: Создаем Релиз на GitHub
     - name: Create GitHub Release
       uses: softprops/action-gh-release@v2
@@ -65,6 +89,7 @@ jobs:
         files: |
           update.zip
           Output/*.exe
+          update.xml
         fail_on_unmatched_files: true
         generate_release_notes: true
         draft: true
