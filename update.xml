@@ -4,6 +4,7 @@
 
 	<url>https://github.com/tom-gush/TaskProgresser/releases/download/v2.5.0/Task.Progresser-2.5.0-setup.exe</url>
 	
+	<args>/SILENT</args>
 	
 	<mandatory>true</mandatory>
 </item>
