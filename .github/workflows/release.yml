@@ -8,7 +8,10 @@ on:
 jobs:
   build-client:
     runs-on: windows-latest
-
+    
+    permissions:
+      contents: write 
+    
     steps:
     # ШАГ 1: Скачиваем весь код
     - name: Checkout Code
@@ -22,28 +25,37 @@ jobs:
     - name: Setup MSBuild
       uses: microsoft/setup-msbuild@v2
 
-    # ШАГ 4: Восстанавливаем пакеты для всего решения 
-    # (Это безопасно. Он скачает зависимости для всех проектов, включая API, но ничего собирать пока не будет)
-    # ВНИМАНИЕ: Замени "TaskProgresser.sln" на точное имя твоего файла решения!
+    # ШАГ 4: Восстанавливаем пакеты для всего решения
     - name: Restore Packages
       run: nuget restore TaskProgresser.sln
 
-    # ШАГ 5: СБОРКА ТОЛЬКО НУЖНЫХ ЧАСТЕЙ
-    # Мы натравливаем компилятор ТОЛЬКО на проект WinForms. 
-    # Он автоматически скомпилирует Core (.NET Standard 2.0) и подтянет его как DLL,
-    # а проект API (.NET 8.0) будет полностью проигнорирован.
-    # ВНИМАНИЕ: Проверь путь к файлу .csproj! (Папка\Файл.csproj)
+    # ШАГ 5: Сборка WinForms & Core
     - name: Build WinForms & Core
       run: msbuild TaskProgresser.WinForms\TaskProgresser.WinForms.csproj /p:Configuration=Release /p:Platform="AnyCPU"
 
     # ШАГ 6: Архивируем только папку релиза WinForms
-    # Там уже будут лежать твой .exe и скомпилированная TaskProgresser.Core.dll
     - name: Zip the Build
       run: Compress-Archive -Path "TaskProgresser.WinForms\bin\Release\*" -DestinationPath "update.zip"
 
-    # ШАГ 7: Создаем Релиз на GitHub
+    # Шаг 7: Достаём версию из тега
+    - name: Extract version without 'v'
+      run: Add-Content $env:GITHUB_ENV "VERSION=$($env:GITHUB_REF_NAME -replace '^v', '')"
+    
+      # Шаг 8: Создаём exe установщик
+    - name: Create installation exe
+      run: |
+        & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" `
+        /DMyAppVersion="$env:VERSION" `
+        /DSourceDir="TaskProgresser.WinForms\bin\Release" `
+        /DMyOutputDir="Output" `
+        "setup-config.iss"
+
+    # ШАГ 9: Создаем Релиз на GitHub
     - name: Create GitHub Release
       uses: softprops/action-gh-release@v2
       with:
-        files: update.zip
+        files:
+          update.zip
+          Output/*.exe
+        draft: true
         generate_release_notes: true
