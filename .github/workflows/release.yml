@@ -60,7 +60,8 @@ jobs:
 
     - name: Get installer filename
       run: |
-        $installerName = (Get-ChildItem -Path "Output/*.exe" | Select-Object -First 1).Name       Add-Content $env:GITHUB_ENV "INSTALLER_NAME=$installerName"
+        $installerName = (Get-ChildItem -Path "Output/*.exe" | Select-Object -First 1).Name
+        Add-Content $env:GITHUB_ENV "INSTALLER_NAME=$installerName"
         Write-Host "Found installer: $($installer.Name)"
 
     # Шаг N2: Подтягиваем в релиз файл update.xml, меняя в шаблоне версию и ссылку
