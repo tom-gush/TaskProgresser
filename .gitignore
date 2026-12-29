@@ -364,3 +364,6 @@ FodyWeavers.xsd
 
 # MarkDowns
 MarkDowns/
+
+# Output InnoSetup
+Output/
